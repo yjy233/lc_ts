@@ -1,0 +1,20 @@
+[
+  {
+    "id": "5jg3yu",
+    "content": "创建 tutorial 目录结构",
+    "done": true,
+    "createdAt": "2026-05-17T13:26:09.636Z"
+  },
+  {
+    "id": "jfbxsl",
+    "content": "Update tsconfig.json to include tutorial directory",
+    "done": true,
+    "createdAt": "2026-05-17T13:43:32.382Z"
+  },
+  {
+    "id": "0k80as",
+    "content": "创建 tutorial/day-01 ~ day-14 独立文件夹，移动对应 ts 文件",
+    "done": false,
+    "createdAt": "2026-05-17T13:46:05.695Z"
+  }
+]

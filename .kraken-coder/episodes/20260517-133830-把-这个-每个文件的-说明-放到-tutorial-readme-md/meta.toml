@@ -1,0 +1,7 @@
+id = "20260517-133830-把-这个-每个文件的-说明-放到-tutorial-readme-md"
+branch = "main"
+title = "把 这个 每个文件的 说明 放到 tutorial/README.md"
+createdAt = "2026-05-17T13:38:30.573Z"
+updatedAt = "2026-05-17T13:38:30.573Z"
+status = "closed"
+tags = ["replace", "list_directory", "read_file", "todo", "shell_command", "write_file"]

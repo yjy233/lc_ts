@@ -1,0 +1,7 @@
+id = "20260517-134803-问题好像都很多-把-day-x-每个文件夹都弄成单独的-文件夹"
+branch = "main"
+title = "问题好像都很多，把 day-x 每个文件夹都弄成单独的 文件夹"
+createdAt = "2026-05-17T13:48:03.896Z"
+updatedAt = "2026-05-17T13:48:03.896Z"
+status = "closed"
+tags = ["replace", "list_directory", "read_file", "todo", "shell_command", "write_file"]

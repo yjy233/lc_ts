@@ -11,5 +11,9 @@
     "@types/node": "^22.19.17",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "@types/reflect-metadata": "^0.0.5",
+    "reflect-metadata": "^0.2.2"
   }
 }
