@@ -16,5 +16,47 @@
     "content": "创建 tutorial/day-01 ~ day-14 独立文件夹，移动对应 ts 文件",
     "done": false,
     "createdAt": "2026-05-17T13:46:05.695Z"
+  },
+  {
+    "id": "1gefu0",
+    "content": "Check project instructions (AGENT.md) if present",
+    "done": true,
+    "createdAt": "2026-05-18T14:25:38.504Z"
+  },
+  {
+    "id": "llj84v",
+    "content": "Inspect tutorial files and identify needed exercise/warning fixes",
+    "done": true,
+    "createdAt": "2026-05-18T14:26:56.194Z"
+  },
+  {
+    "id": "t6jhep",
+    "content": "Implement pending tutorial exercises in day-01, day-02, day-03, day-09, and day-13",
+    "done": false,
+    "createdAt": "2026-05-18T14:27:04.392Z"
+  },
+  {
+    "id": "pc9xo4",
+    "content": "Run TypeScript typecheck and verify warnings/errors are resolved",
+    "done": false,
+    "createdAt": "2026-05-18T14:27:14.442Z"
+  },
+  {
+    "id": "5m5ylv",
+    "content": "Review tutorial files and confirm missing exercise implementations/warnings to fix",
+    "done": false,
+    "createdAt": "2026-05-18T14:47:26.260Z"
+  },
+  {
+    "id": "k73p5y",
+    "content": "Implement tutorial exercises and remove current warnings in day-03/day-09/day-13/day-02/day-01 as needed",
+    "done": false,
+    "createdAt": "2026-05-18T14:47:30.864Z"
+  },
+  {
+    "id": "bc6qz5",
+    "content": "Run typecheck and summarize results",
+    "done": false,
+    "createdAt": "2026-05-18T14:47:34.378Z"
   }
 ]

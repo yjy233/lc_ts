@@ -72,14 +72,31 @@ statusCode = 200; // OK
 // Exercise 1: Create variables of each basic type
 // Create: a string, number, boolean, null, undefined, void, and never variable
 
-// TODO: Your code here
+const exerciseString: string = "hello typescript";
+const exerciseNumber: number = 42;
+const exerciseBoolean: boolean = false;
+const exerciseNull: null = null;
+const exerciseUndefined: undefined = undefined;
+const exerciseVoid: void = undefined;
+const neverExample: (message: string) => never = throwError;
 
 // Exercise 2: Write a function that takes `unknown` and returns its type as a string
 // Hint: use typeof, Array.isArray, and instanceof checks
 
-function getTypeName(_value: unknown): string {
-  // TODO: Implement this
-  return "unknown";
+function getTypeName(value: unknown): string {
+  if (value === null) {
+    return "null";
+  }
+
+  if (Array.isArray(value)) {
+    return "array";
+  }
+
+  if (value instanceof Date) {
+    return "date";
+  }
+
+  return typeof value;
 }
 
 // Test cases:
@@ -94,11 +111,38 @@ function getTypeName(_value: unknown): string {
 // Create an `any` variable, assign different types to it,
 // and call methods that don't exist. Observe that TS doesn't catch these errors.
 
-// TODO: Experiment with any
+let dangerousValue: any = "start as string";
+dangerousValue = 123;
+dangerousValue = { nested: true };
+// dangerousValue.thisMethodDoesNotExist();
 
 // Exercise 4: Create a literal type for HTTP methods
 // Create a type that only allows: "GET" | "POST" | "PUT" | "DELETE" | "PATCH"
 
-// TODO: Your code here
+type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+
+const method: HttpMethod = "GET";
+
+console.log(
+  userName,
+  age,
+  isActive,
+  nothing,
+  nullable,
+  undef,
+  strLength,
+  strLength2,
+  direction,
+  statusCode,
+  exerciseString,
+  exerciseNumber,
+  exerciseBoolean,
+  exerciseNull,
+  exerciseUndefined,
+  exerciseVoid,
+  typeof neverExample,
+  getTypeName([1, 2, 3]),
+  method,
+);
 
 console.log("Day 1 complete!");

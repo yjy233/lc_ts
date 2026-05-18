@@ -1,0 +1,7 @@
+id = "20260518-142552-你好"
+branch = "main"
+title = "你好"
+createdAt = "2026-05-18T14:25:52.386Z"
+updatedAt = "2026-05-18T14:25:52.386Z"
+status = "closed"
+tags = ["replace", "list_directory", "read_file", "todo", "shell_command", "write_file", "grep"]
