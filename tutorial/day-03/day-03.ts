@@ -53,6 +53,9 @@ const book: Book = {
 type PointType = { x: number; y: number };
 interface PointInterface { x: number; y: number }
 
+const pointFromType: PointType = { x: 10, y: 20 };
+const pointFromInterface: PointInterface = { x: 30, y: 40 };
+
 // Key differences:
 // - Interfaces can be extended with `extends` and support declaration merging
 // - Type aliases can describe unions, tuples, primitives, and more complex shapes
@@ -105,6 +108,17 @@ interface Company {
   employees: User[];
 }
 
+const company: Company = {
+  name: "TS Academy",
+  address: {
+    street: "123 Main St",
+    city: "Shanghai",
+    state: "SH",
+    zip: "200000",
+  },
+  employees: [user1, admin],
+};
+
 // --- 7. Practical Example: API Response Types ---
 
 interface ApiResponse<T> {
@@ -116,6 +130,17 @@ interface ApiResponse<T> {
 type UserResponse = ApiResponse<User>;
 type UsersResponse = ApiResponse<User[]>;
 
+const singleUserResponse: UserResponse = {
+  success: true,
+  data: user1,
+};
+
+const usersResponse: UsersResponse = {
+  success: true,
+  data: [user1, admin],
+  message: "Fetched users successfully",
+};
+
 // ============================================================
 // Exercises
 // ============================================================
@@ -124,14 +149,39 @@ type UsersResponse = ApiResponse<User[]>;
 // Employee: id, name, department, salary
 // Manager: extends Employee + team: Employee[], budget: number
 
-// TODO: Your code here
+interface Employee {
+  id: number;
+  name: string;
+  department: string;
+  salary: number;
+}
+
+interface Manager extends Employee {
+  team: Employee[];
+  budget: number;
+}
+
+const employee1: Employee = {
+  id: 1,
+  name: "Carol",
+  department: "Engineering",
+  salary: 18000,
+};
+
+const manager1: Manager = {
+  id: 2,
+  name: "David",
+  department: "Engineering",
+  salary: 30000,
+  team: [employee1],
+  budget: 100000,
+};
 
 // Exercise 2: Write a function that takes a `User` and returns a formatted string
 // Format: "Name (email) — Role"
 
 function formatUser(user: User): string {
-  // TODO: Implement this
-  return "";
+  return `${user.name} (${user.email}) — ${user.role ?? "user"}`;
 }
 
 // Test:
@@ -143,12 +193,84 @@ function formatUser(user: User): string {
 //   - logging: { level, file } (all optional)
 //   - features: string[] (optional)
 
-// TODO: Your code here
+type AppConfig = {
+  database?: {
+    host?: string;
+    port?: number;
+    name?: string;
+  };
+  logging?: {
+    level?: string;
+    file?: string;
+  };
+  features?: string[];
+};
+
+const config: AppConfig = {
+  database: {
+    host: "localhost",
+    port: 5432,
+  },
+  logging: {
+    level: "info",
+  },
+  features: ["search", "notifications"],
+};
 
 // Exercise 4: Create an intersection type for a `SortableItem`
 // It should combine { id: number } and { name: string } and { createdAt: Date }
 // Then write a function that sorts an array of SortableItem by any field
 
-// TODO: Your code here
+type SortableItem = {
+  id: number;
+} & {
+  name: string;
+} & {
+  createdAt: Date;
+};
+
+function sortItems(
+  items: SortableItem[],
+  field: keyof SortableItem,
+): SortableItem[] {
+  return [...items].sort((a, b) => {
+    const left = a[field];
+    const right = b[field];
+
+    if (left instanceof Date && right instanceof Date) {
+      return left.getTime() - right.getTime();
+    }
+
+    if (typeof left === "number" && typeof right === "number") {
+      return left - right;
+    }
+
+    return String(left).localeCompare(String(right));
+  });
+}
+
+const sortableItems: SortableItem[] = [
+  { id: 2, name: "Beta", createdAt: new Date("2024-03-01") },
+  { id: 1, name: "Alpha", createdAt: new Date("2024-01-01") },
+  { id: 3, name: "Gamma", createdAt: new Date("2024-02-01") },
+];
+
+console.log(
+  user1,
+  book,
+  pointFromType,
+  pointFromInterface,
+  scores,
+  admin,
+  company,
+  singleUserResponse,
+  usersResponse,
+  employee1,
+  manager1,
+  formatUser(user1),
+  config,
+  sortItems(sortableItems, "name"),
+  sortItems(sortableItems, "createdAt"),
+);
 
 console.log("Day 3 complete!");

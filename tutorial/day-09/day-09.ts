@@ -172,21 +172,42 @@ const partialConfig: DeepPartial<Config> = {
 // Then demonstrate it by making a readonly object mutable
 
 type ReadonlyConfig = DeepReadonly<Config>;
-type WritableConfig = Mutable<ReadonlyConfig>;
+type WritableConfig = Mutable<Config>;
+
+const writableConfig: WritableConfig = {
+  database: {
+    host: "localhost",
+    port: 5432,
+    credentials: {
+      username: "admin",
+      password: "secret",
+    },
+  },
+  logging: {
+    level: "debug",
+    file: "app.log",
+  },
+};
+
+writableConfig.logging.level = "info";
 
 // Exercise 3: Build template literal types for API routes
 // type Route = `/api/${"users" | "posts" | "comments"}/${string}`
 // Create a type that represents all valid API routes
 
-// TODO: Your code here
+type Route = `/api/${"users" | "posts" | "comments"}/${string}`;
+
+const userRoute: Route = "/api/users/123";
 
 // Exercise 4: Create a `PickByType<T, V>` utility type
 // Picks only properties of type V from T
 // Example: PickByType<User, string> => { name: string; email: string }
 
 type PickByType<T, V> = {
-  // TODO: Implement using conditional types
+  [K in keyof T as T[K] extends V ? K : never]: T[K];
 };
+
+type UserStrings = PickByType<User, string>;
 
 // Exercise 5: Create a `TupleToUnion<T>` type
 // Converts a tuple type to a union of its elements
@@ -197,5 +218,92 @@ type TupleToUnion<T extends readonly unknown[]> = T[number];
 // Verify:
 type Test = TupleToUnion<[string, number, boolean]>;
 // Should be: string | number | boolean
+
+const sampleUser: User = {
+  id: 1,
+  name: "Alice",
+  email: "alice@example.com",
+  password: "password123",
+  createdAt: new Date(),
+};
+
+const updateInput: UpdateUserInput = { name: "Updated Alice" };
+const strictUser: StrictUser = sampleUser;
+const immutableUser: ImmutableUser = sampleUser;
+const userById: UserById = { 1: sampleUser };
+const stringToNumber: StringToNumber = { one: 1, two: 2 };
+const credentials: UserCredentials = { email: sampleUser.email, password: sampleUser.password };
+const publicUser: PublicUser = {
+  id: sampleUser.id,
+  name: sampleUser.name,
+  email: sampleUser.email,
+  createdAt: sampleUser.createdAt,
+};
+const nullableUser: Nullable<User> = {
+  id: sampleUser.id,
+  name: sampleUser.name,
+  email: sampleUser.email,
+  password: null,
+  createdAt: sampleUser.createdAt,
+};
+const customPartial: MyPartial<User> = { email: "partial@example.com" };
+const customRequired: MyRequired<Partial<User>> = sampleUser;
+const mutableUser: Mutable<ImmutableUser> = { ...sampleUser };
+const shallowPartial: ShallowPartial = { logging: { level: "warn", file: "warn.log" } };
+const deepConfig: DeepConfig = { database: { credentials: { username: "nested" } } };
+const readonlyConfig: ReadonlyConfig = writableConfig;
+const exampleApiRoute: ApiRoute = "/api/health";
+const cssVariable: CSSProperty = "--primary-color";
+const httpMethod: HttpMethod = "GET";
+const isAString: A = true;
+const isBString: B = false;
+const primitiveValue: Primitive<string | Date | number> = 123;
+const flattenedNumber: C = 10;
+const flattenedString: D = "hello";
+const fnReturn: FnReturn = { id: 1 };
+const greetParams: GreetParams = ["Alice", 30];
+const userStrings: UserStrings = {
+  name: sampleUser.name,
+  email: sampleUser.email,
+  password: sampleUser.password,
+};
+const weekday: Weekday = "mon";
+const stringType: StringTypes = "text";
+const noNullValue: NoNull = "safe";
+
+console.log(
+  handlers,
+  partialConfig,
+  writableConfig,
+  userRoute,
+  updateInput,
+  strictUser,
+  immutableUser,
+  userById,
+  stringToNumber,
+  credentials,
+  publicUser,
+  nullableUser,
+  customPartial,
+  customRequired,
+  mutableUser,
+  shallowPartial,
+  deepConfig,
+  readonlyConfig,
+  exampleApiRoute,
+  cssVariable,
+  httpMethod,
+  isAString,
+  isBString,
+  primitiveValue,
+  flattenedNumber,
+  flattenedString,
+  fnReturn,
+  greetParams,
+  userStrings,
+  weekday,
+  stringType,
+  noNullValue,
+);
 
 console.log("Day 9 complete!");

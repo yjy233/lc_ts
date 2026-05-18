@@ -76,6 +76,8 @@ const enum LogLevel {
   Error = 3,
 }
 
+const level: LogLevel = LogLevel.Info;
+
 // Usage: const level: LogLevel = LogLevel.Info;
 // Compiles to: const level = 1; (no object lookup)
 
@@ -89,7 +91,7 @@ enum Color {
 
 function getContrastColor(color: Color): string {
   // Simple logic: return white for dark colors, black for light
-  return "#FFFFFF";
+  return color === Color.Green ? "#000000" : "#FFFFFF";
 }
 
 // ============================================================
@@ -100,14 +102,29 @@ function getContrastColor(color: Color): string {
 // Type: [name: string, age: number, active: boolean]
 // Then create a function that formats it as a string
 
-// TODO: Your code here
+type PersonRecord = [name: string, age: number, active: boolean];
+
+function formatPerson(person: PersonRecord): string {
+  const [name, age, active] = person;
+  return `${name} is ${age} years old and is ${active ? "active" : "inactive"}`;
+}
+
+const person: PersonRecord = ["Alice", 30, true];
 
 // Exercise 2: Write a function that takes a Direction enum and returns the opposite
 // Up <-> Down, Left <-> Right
 
 function oppositeDirection(dir: Direction): Direction {
-  // TODO: Implement this
-  return dir;
+  switch (dir) {
+    case Direction.Up:
+      return Direction.Down;
+    case Direction.Down:
+      return Direction.Up;
+    case Direction.Left:
+      return Direction.Right;
+    case Direction.Right:
+      return Direction.Left;
+  }
 }
 
 // Test:
@@ -118,8 +135,16 @@ function oppositeDirection(dir: Direction): Direction {
 // and returns a tuple of [sum, average, min, max]
 
 function analyzeNumbers(nums: number[]): [sum: number, avg: number, min: number, max: number] {
-  // TODO: Implement this
-  return [0, 0, 0, 0];
+  if (nums.length === 0) {
+    return [0, 0, 0, 0];
+  }
+
+  const sum = nums.reduce((total, num) => total + num, 0);
+  const avg = sum / nums.length;
+  const min = Math.min(...nums);
+  const max = Math.max(...nums);
+
+  return [sum, avg, min, max];
 }
 
 // Test:
@@ -128,6 +153,40 @@ function analyzeNumbers(nums: number[]): [sum: number, avg: number, min: number,
 // Exercise 4: Create a string enum for Days of the week
 // Write a function that takes a day and returns whether it's a weekday or weekend
 
-// TODO: Your code here
+enum Day {
+  Monday = "MONDAY",
+  Tuesday = "TUESDAY",
+  Wednesday = "WEDNESDAY",
+  Thursday = "THURSDAY",
+  Friday = "FRIDAY",
+  Saturday = "SATURDAY",
+  Sunday = "SUNDAY",
+}
+
+function getDayType(day: Day): "weekday" | "weekend" {
+  switch (day) {
+    case Day.Saturday:
+    case Day.Sunday:
+      return "weekend";
+    default:
+      return "weekday";
+  }
+}
+
+console.log(
+  numbers,
+  strings,
+  mixed,
+  fixed,
+  point,
+  labeled,
+  Priority.High,
+  level,
+  getContrastColor(Color.Red),
+  formatPerson(person),
+  oppositeDirection(Direction.Left),
+  analyzeNumbers([1, 2, 3, 4, 5]),
+  getDayType(Day.Saturday),
+);
 
 console.log("Day 2 complete!");
